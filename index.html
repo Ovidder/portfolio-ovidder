@@ -1,232 +1,316 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Oksana Mishchenko – Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="Oksana Mishchenko — graphic design, motion design, video editing and visual storytelling.">
+  <meta property="og:title" content="Oksana Mishchenko — Creative Portfolio">
+  <meta property="og:description" content="Graphic design, motion and visual storytelling for digital spaces.">
+  <meta property="og:type" content="website">
+  <title>Oksana Mishchenko — Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --paper: #f4f1eb;
+      --paper-deep: #eae5dc;
+      --ink: #20211f;
+      --muted: #77766f;
+      --line: rgba(32,33,31,.16);
+      --accent: #bd633e;
+      --accent-dark: #8d432b;
+      --white: #fffefa;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif;
+      --max: 1180px;
     }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #1C2833;
-      color: #FAF3E0;
-      line-height: 1.6;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    ::selection { background: var(--accent); color: white; }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--accent); }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(244,241,235,.88); border-bottom: 1px solid var(--line); backdrop-filter: blur(16px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { font: 800 1rem var(--display); letter-spacing: -.06em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 32px; font-size: .84rem; color: #55554f; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { padding: 11px 17px; border: 1px solid var(--ink); border-radius: 2px; color: var(--ink); font-size: .8rem; font-weight: 700; transition: .2s ease; }
+    .nav-cta:hover { background: var(--ink); color: var(--paper); }
+    .menu-toggle { display: none; border: 0; background: none; color: var(--ink); font-size: 1.4rem; cursor: pointer; }
+    .hero { padding: clamp(76px, 11vw, 142px) 0 94px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 54px; align-items: end; }
+    h1 { margin: 25px 0 24px; max-width: 850px; font: 600 clamp(3.5rem, 8vw, 7.6rem)/.98 var(--display); letter-spacing: -.085em; }
+    h1 em { color: var(--accent); font: italic 500 1.02em var(--serif); letter-spacing: -.07em; }
+    .hero-copy { max-width: 590px; color: #5e5d57; font-size: clamp(1rem, 1.5vw, 1.16rem); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 0 20px; background: var(--ink); color: var(--white); font-size: .84rem; font-weight: 700; transition: transform .2s ease, background .2s ease; }
+    .button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .text-link { font-size: .84rem; font-weight: 700; border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
+    .hero-note { align-self: end; padding: 25px 0 8px 26px; border-left: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .hero-note strong { display: block; margin-bottom: 9px; color: var(--ink); font: 700 1.15rem var(--display); }
+    .hero-note .availability { display: inline-flex; align-items: center; gap: 8px; margin-top: 19px; color: var(--ink); font-size: .78rem; font-weight: 700; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #77916a; box-shadow: 0 0 0 4px rgba(119,145,106,.14); }
+    .marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--paper-deep); }
+    .marquee-track { display: flex; width: max-content; gap: 34px; padding: 16px 0; color: #68675f; font: 700 .72rem var(--display); letter-spacing: .14em; text-transform: uppercase; }
+    .marquee-track span::after { content: "✳"; margin-left: 34px; color: var(--accent); }
+    section { padding: 110px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 46px; }
+    h2 { margin: 14px 0 0; font: 600 clamp(2.4rem, 5vw, 4.4rem)/1.05 var(--display); letter-spacing: -.07em; }
+    .section-intro { max-width: 370px; color: var(--muted); font-size: .92rem; }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 58px 28px; }
+    .project:nth-child(even) { margin-top: 90px; }
+    .project-visual { position: relative; overflow: hidden; background: var(--paper-deep); aspect-ratio: 1.25; }
+    .project-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+    .project:hover .project-visual img { transform: scale(1.045); }
+    .project:nth-child(2) .project-visual, .project:nth-child(5) .project-visual { aspect-ratio: 1.05; }
+    .project:nth-child(3) .project-visual, .project:nth-child(6) .project-visual { aspect-ratio: 1.4; }
+    .project-meta { display: flex; align-items: start; justify-content: space-between; gap: 15px; padding-top: 17px; }
+    .project h3 { margin: 0; font: 700 1.18rem var(--display); letter-spacing: -.035em; }
+    .project p { margin: 5px 0 0; color: var(--muted); font-size: .82rem; }
+    .project-number { color: var(--accent); font: italic 1rem var(--serif); }
+    .about { background: var(--ink); color: var(--paper); }
+    .about .eyebrow, .about .section-intro { color: #aaa99f; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; align-items: start; }
+    .about h2 { max-width: 460px; }
+    .about-copy { color: #c5c3ba; font-size: 1.05rem; line-height: 1.9; }
+    .about-copy p { margin: 0 0 22px; }
+    .about-copy strong { color: var(--paper); font-weight: 600; }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 62px; border-top: 1px solid rgba(255,255,255,.2); }
+    .skill { padding: 23px 18px 0 0; }
+    .skill span { display: block; color: #a9a79e; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+    .skill strong { display: block; margin-top: 8px; color: var(--paper); font: 600 1rem var(--display); }
+    .tools { padding: 85px 0; }
+    .tools-row { display: grid; grid-template-columns: 1fr 2fr; gap: 45px; align-items: start; }
+    .tools h2 { font-size: 2rem; }
+    .tool-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tool-list span { padding: 10px 15px; border: 1px solid var(--line); color: #56564f; font-size: .82rem; }
+    .contact { padding: 110px 0 90px; background: var(--paper-deep); }
+    .contact-grid { display: flex; align-items: end; justify-content: space-between; gap: 35px; }
+    .contact h2 { max-width: 690px; }
+    .contact h2 em { color: var(--accent); font: italic 500 1em var(--serif); }
+    .contact-details { display: grid; gap: 12px; min-width: 220px; font-size: .9rem; }
+    .contact-details a { width: fit-content; border-bottom: 1px solid var(--accent); }
+    footer { padding: 24px 0; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .76rem; }
+    .socials { display: flex; gap: 20px; color: var(--ink); font-weight: 700; }
+    .socials a:hover { color: var(--accent); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, var(--max)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 22px 20px 26px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .nav-cta { display: none; }
+      .hero { padding: 78px 0 70px; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 34px; }
+      h1 { font-size: clamp(3.5rem, 16vw, 6rem); }
+      .hero-note { max-width: 440px; }
+      section { padding: 78px 0; }
+      .section-head { display: block; margin-bottom: 32px; }
+      .section-intro { margin-top: 18px; }
+      .work-grid { gap: 36px 14px; }
+      .project:nth-child(even) { margin-top: 42px; }
+      .project h3 { font-size: 1rem; }
+      .project p { font-size: .75rem; }
+      .project-number { font-size: .85rem; }
+      .about-grid { gap: 22px; }
+      .skills { grid-template-columns: 1fr 1fr; row-gap: 26px; margin-top: 42px; }
+      .tools-row { grid-template-columns: 1fr; gap: 24px; }
+      .contact-grid { display: block; }
+      .contact-details { margin-top: 35px; }
     }
-
-    .hero {
-      background: linear-gradient(145deg, #0F1B24, #1C2833);
-      padding: 5rem 2rem 3rem;
-      text-align: center;
+    @media (max-width: 430px) {
+      .wrap { width: calc(100% - 32px); }
+      .work-grid { grid-template-columns: 1fr; gap: 32px; }
+      .project:nth-child(even) { margin-top: 0; }
+      .project-visual, .project:nth-child(2) .project-visual, .project:nth-child(5) .project-visual, .project:nth-child(3) .project-visual, .project:nth-child(6) .project-visual { aspect-ratio: 1.22; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
     }
-
-    .hero h1 {
-      font-size: 3rem;
-      color: #B87333;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero .tagline {
-      font-size: 1.1rem;
-      max-width: 800px;
-      margin: 0 auto 2rem;
-      line-height: 1.7;
-      color: #ddd;
-    }
-
-    .contact-info {
-      font-size: 1rem;
-      color: #FAF3E0;
-    }
-
-    .contact-info i {
-      color: #B87333;
-      margin-right: 0.4rem;
-    }
-
-    .contact-info a {
-      color: #B87333;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    section {
-      padding: 3rem 1rem;
-    }
-
-    section h2 {
-      font-size: 2rem;
-      color: #B87333;
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      position: relative;
-      border: 2px solid #B87333;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0F1B24;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      transition: transform 0.3s ease;
-    }
-
-    .card img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: rgba(28, 40, 51, 0.9);
-      color: #B87333;
-      padding: 0.8rem 1rem;
-      font-size: 0.9rem;
-      transform: translateY(100%);
-      transition: transform 0.3s ease;
-    }
-
-    .card:hover .overlay {
-      transform: translateY(0%);
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      border-top: 1px solid #B87333;
-    }
-
-    footer a {
-      color: #B87333;
-      margin: 0 0.5rem;
-      font-size: 1.5rem;
-    }
-
-    footer a:hover {
-      color: #FAF3E0;
-    }
-
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2rem;
-      }
-
-      .hero .tagline {
-        font-size: 1rem;
-      }
-
-      .contact-info {
-        font-size: 0.95rem;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Шапка -->
-  <header class="hero">
-    <h1>Oksana Mishchenko</h1>
-    <p class="tagline">
-      Creative and detail-oriented graphic designer with over 6 years of experience in social media content, video editing, and motion design. I specialize in crafting compelling visual storytelling for the e-commerce space — with fresh, platform-optimized design.
-    </p>
-
-    <div class="contact-info">
-      <div><i class="fas fa-map-marker-alt"></i> Schwandorf, Germany &nbsp;|&nbsp; Ready to relocate</div>
-      <div>
-        <i class="fas fa-envelope"></i>
-        <a href="mailto:ovidder@gmail.com">ovidder@gmail.com</a>
-        &nbsp;&nbsp;
-        <i class="fas fa-phone-alt"></i>
-        <a href="tel:+4915121613467">+49 151 21613467</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Oksana Mishchenko home">OM<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#work">Selected work</a>
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#contact">Contact</a>
       </div>
-    </div>
+      <a class="nav-cta" href="mailto:ovidder@gmail.com">Let’s talk ↗</a>
+    </nav>
   </header>
 
-  <!-- Категория: AI Art -->
-  <section id="ai-art">
-    <h2>AI Art</h2>
-    <div class="gallery">
-      <div class="card">
-        <img loading="lazy" src="https://i.postimg.cc/jS4ctD0k/DALL-E-2024-02-05-14-03-11-Create-a-charming-image-for-Valentine-039-s-Day-featuring-a-cute-cherubic.webp" alt="AI Art">
-        <div class="overlay">🧠 Created with AI</div>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Independent creative · Germany</div>
+          <h1>Ideas into<br><em>visual stories.</em></h1>
+          <p class="hero-copy">I’m Oksana — a graphic designer and visual creative working across digital design, video editing and motion. I turn ideas into thoughtful visuals that feel clear, distinctive and full of character.</p>
+          <div class="hero-actions">
+            <a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="mailto:ovidder@gmail.com">Get in touch</a>
+          </div>
+        </div>
+        <aside class="hero-note reveal">
+          <strong>Design with a point of view.</strong>
+          From the first visual idea to the final frame, I care about the details that make creative work memorable.
+          <span class="availability">Based in Schwandorf, Germany · Open to relocation</span>
+        </aside>
       </div>
-      <div class="card">
-        <img loading="lazy" src="https://i.postimg.cc/zGr7sn6m/DALL-E-2024-02-10-15-04-33-futuristic-cityscape-with-neon-lights-and-dark-alleys-two-teenage-boys.webp" alt="AI Art">
-        <div class="overlay">🧠 Created with AI</div>
-      </div>
-      <div class="card">
-        <img loading="lazy" src="https://i.postimg.cc/kgms0xZN/DALL-E-2024-03-02-12-20-08-Create-a-classical-painting-of-the-archangel-Gabriel-in-a-serene-interi.webp" alt="AI Art">
-        <div class="overlay">🧠 Created with AI</div>
+    </section>
+
+    <div class="marquee" aria-label="Areas of creative work">
+      <div class="marquee-track" aria-hidden="true">
+        <span>Graphic design</span><span>Motion & video</span><span>Digital content</span><span>AI-assisted art</span><span>Visual storytelling</span><span>Graphic design</span><span>Motion & video</span><span>Digital content</span><span>AI-assisted art</span><span>Visual storytelling</span>
       </div>
     </div>
-  </section>
 
-  <!-- Категория: GIF Animations -->
-  <section id="gifs">
-    <h2>GIF Animations</h2>
-    <div class="gallery">
-      <div class="card">
-        <img loading="lazy" src="https://i.postimg.cc/wBmpnBH7/Angel.gif" alt="GIF">
-        <div class="overlay">Looping Animation</div>
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">A selection of projects</div><h2>Selected work<span style="color:var(--accent)">.</span></h2></div>
+          <p class="section-intro">A collection of visual experiments and design work — from AI-generated imagery to animated graphics and digital compositions.</p>
+        </div>
+        <div class="work-grid">
+          <article class="project reveal">
+            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/jS4ctD0k/DALL-E-2024-02-05-14-03-11-Create-a-charming-image-for-Valentine-039-s-Day-featuring-a-cute-cherubic.webp" alt="Whimsical cherub-inspired AI artwork"></div>
+            <div class="project-meta"><div><h3>AI Art — Whimsy</h3><p>AI-assisted image making</p></div><span class="project-number">01</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/zGr7sn6m/DALL-E-2024-02-10-15-04-33-futuristic-cityscape-with-neon-lights-and-dark-alleys-two-teenage-boys.webp" alt="Futuristic neon cityscape artwork"></div>
+            <div class="project-meta"><div><h3>Neon / After Dark</h3><p>AI-assisted image making</p></div><span class="project-number">02</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/kgms0xZN/DALL-E-2024-03-02-12-20-08-Create-a-classical-painting-of-the-archangel-Gabriel-in-a-serene-interi.webp" alt="Classical angel-inspired digital artwork"></div>
+            <div class="project-meta"><div><h3>Quiet Light</h3><p>Classical-inspired AI art</p></div><span class="project-number">03</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/wBmpnBH7/Angel.gif" alt="Looping angel animation"></div>
+            <div class="project-meta"><div><h3>Angel</h3><p>Looping GIF animation</p></div><span class="project-number">04</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/q73TW706/crossfeeling-banners.gif" alt="Animated CrossFeeling banner designs"></div>
+            <div class="project-meta"><div><h3>CrossFeeling</h3><p>Animated banners</p></div><span class="project-number">05</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/t4L0dHPH/CYBER.gif" alt="Cyber-themed animated graphic"></div>
+            <div class="project-meta"><div><h3>Cyber Vibe</h3><p>Motion & digital graphics</p></div><span class="project-number">06</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/y85KfZMy/Beige-Minimal-Creative-Portfolio-Presentation.jpg" alt="Minimal beige creative portfolio presentation"></div>
+            <div class="project-meta"><div><h3>Less, but better</h3><p>Graphic design · Presentation</p></div><span class="project-number">07</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/BvZg6JJN/dream-Trading-Card-3.jpg" alt="Fantasy-inspired trading card design"></div>
+            <div class="project-meta"><div><h3>Dream Cards I</h3><p>Illustration · Card concept</p></div><span class="project-number">08</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/xdjRC996/dream-Trading-Card-2.jpg" alt="Second fantasy trading card design"></div>
+            <div class="project-meta"><div><h3>Dream Cards II</h3><p>Illustration · Card concept</p></div><span class="project-number">09</span></div>
+          </article>
+        </div>
       </div>
-      <div class="card">
-        <img loading="lazy" src="https://i.postimg.cc/q73TW706/crossfeeling-banners.gif" alt="GIF">
-        <div class="overlay">CrossFeeling Banners</div>
-      </div>
-      <div class="card">
-        <img loading="lazy" src="https://i.postimg.cc/t4L0dHPH/CYBER.gif" alt="GIF">
-        <div class="overlay">Cyber Vibe</div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Категория: Graphic Design -->
-  <section id="graphic-design">
-    <h2>Graphic Design</h2>
-    <div class="gallery">
-      <div class="card">
-        <img loading="lazy" src="https://i.postimg.cc/y85KfZMy/Beige-Minimal-Creative-Portfolio-Presentation.jpg" alt="Design">
-        <div class="overlay">Minimal Presentation</div>
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="reveal"><div class="eyebrow">A little about me</div><h2>Curiosity is part of the process.</h2></div>
+          <div class="about-copy reveal">
+            <p>I’m a creative professional with <strong>over 6 years of experience</strong> in graphic design, social media content and video editing. I enjoy finding the visual language that gives an idea its own identity.</p>
+            <p>My work moves between static and moving image: building compositions, shaping atmosphere, editing stories and exploring new tools — including AI — without losing sight of the creative intention.</p>
+            <p>I’m especially interested in projects where <strong>design, storytelling and digital culture</strong> meet.</p>
+          </div>
+        </div>
+        <div class="skills reveal" id="expertise">
+          <div class="skill"><span>01 / Visual</span><strong>Graphic design</strong></div>
+          <div class="skill"><span>02 / Motion</span><strong>Video & animation</strong></div>
+          <div class="skill"><span>03 / Digital</span><strong>Social content</strong></div>
+          <div class="skill"><span>04 / Explore</span><strong>AI-assisted visuals</strong></div>
+        </div>
       </div>
-      <div class="card">
-        <img loading="lazy" src="https://i.postimg.cc/BvZg6JJN/dream-Trading-Card-3.jpg" alt="Design">
-        <div class="overlay">Trading Card Concept</div>
-      </div>
-      <div class="card">
-        <img loading="lazy" src="https://i.postimg.cc/xdjRC996/dream-Trading-Card-2.jpg" alt="Design">
-        <div class="overlay">Fantasy Illustration</div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Футер -->
+    <section class="tools">
+      <div class="wrap tools-row">
+        <div class="reveal"><div class="eyebrow">My creative toolkit</div><h2>Tools I work with.</h2></div>
+        <div class="tool-list reveal" aria-label="Software and tools">
+          <span>Adobe Photoshop</span><span>Premiere Pro</span><span>After Effects</span><span>Figma</span><span>Canva</span><span>WordPress</span><span>OBS</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Have a project in mind?</div>
+          <h2>Let’s make something <em>meaningful.</em></h2>
+        </div>
+        <div class="contact-details reveal">
+          <span>For projects and collaborations</span>
+          <a href="mailto:ovidder@gmail.com">ovidder@gmail.com ↗</a>
+          <a href="https://www.instagram.com/ovidder" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://github.com/Ovidder" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <p>&copy; 2025 Oksana Mishchenko. All rights reserved.</p>
-    <div>
-      <a href="https://www.instagram.com/ovidder" target="_blank"><i class="fab fa-instagram"></i></a>
-      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Oksana Mishchenko. All rights reserved.</span>
+      <span>Made with intention.</span>
     </div>
   </footer>
 
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuButton.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+  </script>
 </body>
 </html>
