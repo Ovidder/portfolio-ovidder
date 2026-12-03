@@ -1,316 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1eb">
-  <meta name="description" content="Oksana Mishchenko — graphic design, motion design, video editing and visual storytelling.">
-  <meta property="og:title" content="Oksana Mishchenko — Creative Portfolio">
-  <meta property="og:description" content="Graphic design, motion and visual storytelling for digital spaces.">
-  <meta property="og:type" content="website">
-  <title>Oksana Mishchenko — Creative Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #f4f1eb;
-      --paper-deep: #eae5dc;
-      --ink: #20211f;
-      --muted: #77766f;
-      --line: rgba(32,33,31,.16);
-      --accent: #bd633e;
-      --accent-dark: #8d432b;
-      --white: #fffefa;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: "DM Sans", sans-serif;
-      --display: "Manrope", sans-serif;
-      --max: 1180px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    button { font: inherit; }
-    ::selection { background: var(--accent); color: white; }
-    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--accent); }
-    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(244,241,235,.88); border-bottom: 1px solid var(--line); backdrop-filter: blur(16px); }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-    .brand { font: 800 1rem var(--display); letter-spacing: -.06em; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; align-items: center; gap: 32px; font-size: .84rem; color: #55554f; }
-    .nav-links a { transition: color .2s ease; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-cta { padding: 11px 17px; border: 1px solid var(--ink); border-radius: 2px; color: var(--ink); font-size: .8rem; font-weight: 700; transition: .2s ease; }
-    .nav-cta:hover { background: var(--ink); color: var(--paper); }
-    .menu-toggle { display: none; border: 0; background: none; color: var(--ink); font-size: 1.4rem; cursor: pointer; }
-    .hero { padding: clamp(76px, 11vw, 142px) 0 94px; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 54px; align-items: end; }
-    h1 { margin: 25px 0 24px; max-width: 850px; font: 600 clamp(3.5rem, 8vw, 7.6rem)/.98 var(--display); letter-spacing: -.085em; }
-    h1 em { color: var(--accent); font: italic 500 1.02em var(--serif); letter-spacing: -.07em; }
-    .hero-copy { max-width: 590px; color: #5e5d57; font-size: clamp(1rem, 1.5vw, 1.16rem); line-height: 1.8; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 34px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 0 20px; background: var(--ink); color: var(--white); font-size: .84rem; font-weight: 700; transition: transform .2s ease, background .2s ease; }
-    .button:hover { background: var(--accent-dark); transform: translateY(-2px); }
-    .text-link { font-size: .84rem; font-weight: 700; border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
-    .hero-note { align-self: end; padding: 25px 0 8px 26px; border-left: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
-    .hero-note strong { display: block; margin-bottom: 9px; color: var(--ink); font: 700 1.15rem var(--display); }
-    .hero-note .availability { display: inline-flex; align-items: center; gap: 8px; margin-top: 19px; color: var(--ink); font-size: .78rem; font-weight: 700; }
-    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #77916a; box-shadow: 0 0 0 4px rgba(119,145,106,.14); }
-    .marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--paper-deep); }
-    .marquee-track { display: flex; width: max-content; gap: 34px; padding: 16px 0; color: #68675f; font: 700 .72rem var(--display); letter-spacing: .14em; text-transform: uppercase; }
-    .marquee-track span::after { content: "✳"; margin-left: 34px; color: var(--accent); }
-    section { padding: 110px 0; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 46px; }
-    h2 { margin: 14px 0 0; font: 600 clamp(2.4rem, 5vw, 4.4rem)/1.05 var(--display); letter-spacing: -.07em; }
-    .section-intro { max-width: 370px; color: var(--muted); font-size: .92rem; }
-    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 58px 28px; }
-    .project:nth-child(even) { margin-top: 90px; }
-    .project-visual { position: relative; overflow: hidden; background: var(--paper-deep); aspect-ratio: 1.25; }
-    .project-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
-    .project:hover .project-visual img { transform: scale(1.045); }
-    .project:nth-child(2) .project-visual, .project:nth-child(5) .project-visual { aspect-ratio: 1.05; }
-    .project:nth-child(3) .project-visual, .project:nth-child(6) .project-visual { aspect-ratio: 1.4; }
-    .project-meta { display: flex; align-items: start; justify-content: space-between; gap: 15px; padding-top: 17px; }
-    .project h3 { margin: 0; font: 700 1.18rem var(--display); letter-spacing: -.035em; }
-    .project p { margin: 5px 0 0; color: var(--muted); font-size: .82rem; }
-    .project-number { color: var(--accent); font: italic 1rem var(--serif); }
-    .about { background: var(--ink); color: var(--paper); }
-    .about .eyebrow, .about .section-intro { color: #aaa99f; }
-    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; align-items: start; }
-    .about h2 { max-width: 460px; }
-    .about-copy { color: #c5c3ba; font-size: 1.05rem; line-height: 1.9; }
-    .about-copy p { margin: 0 0 22px; }
-    .about-copy strong { color: var(--paper); font-weight: 600; }
-    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 62px; border-top: 1px solid rgba(255,255,255,.2); }
-    .skill { padding: 23px 18px 0 0; }
-    .skill span { display: block; color: #a9a79e; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
-    .skill strong { display: block; margin-top: 8px; color: var(--paper); font: 600 1rem var(--display); }
-    .tools { padding: 85px 0; }
-    .tools-row { display: grid; grid-template-columns: 1fr 2fr; gap: 45px; align-items: start; }
-    .tools h2 { font-size: 2rem; }
-    .tool-list { display: flex; flex-wrap: wrap; gap: 10px; }
-    .tool-list span { padding: 10px 15px; border: 1px solid var(--line); color: #56564f; font-size: .82rem; }
-    .contact { padding: 110px 0 90px; background: var(--paper-deep); }
-    .contact-grid { display: flex; align-items: end; justify-content: space-between; gap: 35px; }
-    .contact h2 { max-width: 690px; }
-    .contact h2 em { color: var(--accent); font: italic 500 1em var(--serif); }
-    .contact-details { display: grid; gap: 12px; min-width: 220px; font-size: .9rem; }
-    .contact-details a { width: fit-content; border-bottom: 1px solid var(--accent); }
-    footer { padding: 24px 0; }
-    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .76rem; }
-    .socials { display: flex; gap: 20px; color: var(--ink); font-weight: 700; }
-    .socials a:hover { color: var(--accent); }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 40px, var(--max)); }
-      .nav { min-height: 68px; }
-      .menu-toggle { display: block; }
-      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 22px 20px 26px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
-      .nav-links.open { display: flex; }
-      .nav-cta { display: none; }
-      .hero { padding: 78px 0 70px; }
-      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 34px; }
-      h1 { font-size: clamp(3.5rem, 16vw, 6rem); }
-      .hero-note { max-width: 440px; }
-      section { padding: 78px 0; }
-      .section-head { display: block; margin-bottom: 32px; }
-      .section-intro { margin-top: 18px; }
-      .work-grid { gap: 36px 14px; }
-      .project:nth-child(even) { margin-top: 42px; }
-      .project h3 { font-size: 1rem; }
-      .project p { font-size: .75rem; }
-      .project-number { font-size: .85rem; }
-      .about-grid { gap: 22px; }
-      .skills { grid-template-columns: 1fr 1fr; row-gap: 26px; margin-top: 42px; }
-      .tools-row { grid-template-columns: 1fr; gap: 24px; }
-      .contact-grid { display: block; }
-      .contact-details { margin-top: 35px; }
-    }
-    @media (max-width: 430px) {
-      .wrap { width: calc(100% - 32px); }
-      .work-grid { grid-template-columns: 1fr; gap: 32px; }
-      .project:nth-child(even) { margin-top: 0; }
-      .project-visual, .project:nth-child(2) .project-visual, .project:nth-child(5) .project-visual, .project:nth-child(3) .project-visual, .project:nth-child(6) .project-visual { aspect-ratio: 1.22; }
-      .footer-row { align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2ec">
+<meta name="description" content="Oksana Mishchenko — Portfolio für Grafikdesign, digitale Kommunikation, Motion Design und Video Editing.">
+<meta property="og:title" content="Oksana Mishchenko — Portfolio">
+<meta property="og:description" content="Grafikdesign, digitale Inhalte, Motion Design und visuelles Storytelling.">
+<title>Oksana Mishchenko — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ec;--paper:#fffdf8;--ink:#22231f;--muted:#77766f;--line:#ded9cf;--accent:#b75f3d;--dark:#242520;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 56px));margin:auto}.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted)}.eyebrow:before{content:"";display:inline-block;width:24px;height:1px;background:var(--accent);vertical-align:middle;margin:0 10px 3px 0}
+header{position:sticky;top:0;z-index:5;background:#f5f2ecee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{height:74px;display:flex;align-items:center;justify-content:space-between}.logo{font:800 1rem Manrope;letter-spacing:-.06em}.logo b{color:var(--accent)}.navlinks{display:flex;gap:28px;font-size:.84rem;color:#55564f}.navlinks a:hover,.social a:hover{color:var(--accent)}.navbtn{border:1px solid var(--ink);padding:9px 16px;font-size:.8rem;font-weight:700}.navbtn:hover{background:var(--ink);color:white}.menu{display:none;background:none;border:0;font-size:1.5rem}
+.hero{padding:110px 0 96px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}h1{font:700 clamp(3.6rem,8vw,7.3rem)/.98 Manrope;letter-spacing:-.085em;margin:24px 0}h1 em,h2 em{font:italic 500 1em "Playfair Display",serif;color:var(--accent);letter-spacing:-.06em}.lead{max-width:620px;color:#5e5e57;font-size:1.1rem;line-height:1.85}.actions{display:flex;gap:22px;align-items:center;margin-top:30px;flex-wrap:wrap}.btn{background:var(--ink);color:white;padding:13px 19px;font-weight:700;font-size:.84rem}.btn:hover{background:var(--accent)}.under{border-bottom:1px solid var(--accent);font-weight:700;font-size:.84rem;padding-bottom:4px}.note{border-left:1px solid var(--line);padding:8px 0 8px 25px;color:var(--muted);font-size:.88rem}.note strong{display:block;color:var(--ink);font:700 1.12rem Manrope;margin-bottom:8px}.note small{display:block;margin-top:18px;color:var(--ink);font-weight:700}
+.ribbon{background:#eae5dc;border-block:1px solid var(--line);padding:14px 0;overflow:hidden}.ribbon div{width:max-content;display:flex;gap:32px;font:700 .72rem Manrope;letter-spacing:.15em;text-transform:uppercase;color:#68675f}.ribbon span:after{content:"✳";color:var(--accent);margin-left:32px}
+section{padding:96px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}h2{font:700 clamp(2.5rem,5vw,4.4rem)/1.05 Manrope;letter-spacing:-.075em;margin:14px 0}.intro{max-width:390px;color:var(--muted);font-size:.9rem}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}.filter{border:1px solid var(--line);background:transparent;padding:8px 13px;font-size:.78rem;cursor:pointer;color:#5c5b55}.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:white}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.card{background:var(--paper);border:1px solid var(--line);min-width:0;transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #29261c12}.visual{height:300px;background:#e8e2d8;position:relative;overflow:hidden}.visual img{transition:transform .6s}.card:hover .visual img{transform:scale(1.035)}.visual .placeholder{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(135deg,#e7dfd4,#d8d1c5);color:#55534d;font:600 clamp(1.5rem,3vw,2.4rem)/1.15 Manrope;letter-spacing:-.06em}.body{padding:22px 24px 24px}.meta{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}.body h3{font:700 1.25rem Manrope;letter-spacing:-.04em;margin:7px 0}.body p{margin:0;color:var(--muted);font-size:.86rem}.links{display:flex;gap:15px;flex-wrap:wrap;margin-top:16px}.links a{font-size:.78rem;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:3px}.links a:hover{color:var(--accent);border-color:var(--accent)}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.video{background:#e9e4dc;border:1px solid var(--line)}.video a{display:block}.video img{aspect-ratio:16/9;object-fit:cover}.video span{display:block;padding:10px 12px;font-size:.8rem;font-weight:700}
+.about{background:var(--dark);color:var(--bg)}.about .eyebrow,.about .intro{color:#aaa99f}.aboutgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:75px}.aboutcopy{color:#c7c5bc;font-size:1rem;line-height:1.9}.aboutcopy strong{color:white}.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:55px;padding-top:22px;border-top:1px solid #ffffff33}.skill small{display:block;color:#aaa99f;text-transform:uppercase;letter-spacing:.12em;font-size:.68rem}.skill b{display:block;margin-top:8px;font:600 1rem Manrope;color:white}
+.toolsgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{padding:9px 14px;border:1px solid var(--line);font-size:.82rem;color:#55564f}
+.contact{background:#eae5dc}.contactgrid{display:flex;justify-content:space-between;align-items:end;gap:35px}.contact h2{max-width:700px}.contactdetails{display:grid;gap:10px;min-width:220px;font-size:.88rem}.contactdetails a{width:max-content;border-bottom:1px solid var(--accent)}footer{padding:22px 0}.foot{display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:.75rem}.social{display:flex;gap:18px;color:var(--ink);font-weight:700}
+.hidden{display:none!important}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.menu{display:block}.navlinks{display:none;position:absolute;top:74px;left:0;right:0;background:var(--bg);padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.navbtn{display:none}.hero{padding:75px 0}.hero-grid,.aboutgrid,.toolsgrid{grid-template-columns:1fr;gap:30px}.note{max-width:450px}section{padding:72px 0}.sectionhead{display:block}.intro{margin-top:16px}.visual{height:245px}.skills{grid-template-columns:1fr 1fr}.contactgrid{display:block}.contactdetails{margin-top:28px}.video-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.projects{grid-template-columns:1fr}.visual{height:260px}.video-grid{grid-template-columns:1fr 1fr}.foot{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Oksana Mishchenko home">OM<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <div class="nav-links">
-        <a href="#work">Selected work</a>
-        <a href="#about">About</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <a class="nav-cta" href="mailto:ovidder@gmail.com">Let’s talk ↗</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="reveal">
-          <div class="eyebrow">Independent creative · Germany</div>
-          <h1>Ideas into<br><em>visual stories.</em></h1>
-          <p class="hero-copy">I’m Oksana — a graphic designer and visual creative working across digital design, video editing and motion. I turn ideas into thoughtful visuals that feel clear, distinctive and full of character.</p>
-          <div class="hero-actions">
-            <a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-            <a class="text-link" href="mailto:ovidder@gmail.com">Get in touch</a>
-          </div>
-        </div>
-        <aside class="hero-note reveal">
-          <strong>Design with a point of view.</strong>
-          From the first visual idea to the final frame, I care about the details that make creative work memorable.
-          <span class="availability">Based in Schwandorf, Germany · Open to relocation</span>
-        </aside>
-      </div>
-    </section>
-
-    <div class="marquee" aria-label="Areas of creative work">
-      <div class="marquee-track" aria-hidden="true">
-        <span>Graphic design</span><span>Motion & video</span><span>Digital content</span><span>AI-assisted art</span><span>Visual storytelling</span><span>Graphic design</span><span>Motion & video</span><span>Digital content</span><span>AI-assisted art</span><span>Visual storytelling</span>
-      </div>
-    </div>
-
-    <section id="work">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div><div class="eyebrow">A selection of projects</div><h2>Selected work<span style="color:var(--accent)">.</span></h2></div>
-          <p class="section-intro">A collection of visual experiments and design work — from AI-generated imagery to animated graphics and digital compositions.</p>
-        </div>
-        <div class="work-grid">
-          <article class="project reveal">
-            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/jS4ctD0k/DALL-E-2024-02-05-14-03-11-Create-a-charming-image-for-Valentine-039-s-Day-featuring-a-cute-cherubic.webp" alt="Whimsical cherub-inspired AI artwork"></div>
-            <div class="project-meta"><div><h3>AI Art — Whimsy</h3><p>AI-assisted image making</p></div><span class="project-number">01</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/zGr7sn6m/DALL-E-2024-02-10-15-04-33-futuristic-cityscape-with-neon-lights-and-dark-alleys-two-teenage-boys.webp" alt="Futuristic neon cityscape artwork"></div>
-            <div class="project-meta"><div><h3>Neon / After Dark</h3><p>AI-assisted image making</p></div><span class="project-number">02</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/kgms0xZN/DALL-E-2024-03-02-12-20-08-Create-a-classical-painting-of-the-archangel-Gabriel-in-a-serene-interi.webp" alt="Classical angel-inspired digital artwork"></div>
-            <div class="project-meta"><div><h3>Quiet Light</h3><p>Classical-inspired AI art</p></div><span class="project-number">03</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/wBmpnBH7/Angel.gif" alt="Looping angel animation"></div>
-            <div class="project-meta"><div><h3>Angel</h3><p>Looping GIF animation</p></div><span class="project-number">04</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/q73TW706/crossfeeling-banners.gif" alt="Animated CrossFeeling banner designs"></div>
-            <div class="project-meta"><div><h3>CrossFeeling</h3><p>Animated banners</p></div><span class="project-number">05</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/t4L0dHPH/CYBER.gif" alt="Cyber-themed animated graphic"></div>
-            <div class="project-meta"><div><h3>Cyber Vibe</h3><p>Motion & digital graphics</p></div><span class="project-number">06</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/y85KfZMy/Beige-Minimal-Creative-Portfolio-Presentation.jpg" alt="Minimal beige creative portfolio presentation"></div>
-            <div class="project-meta"><div><h3>Less, but better</h3><p>Graphic design · Presentation</p></div><span class="project-number">07</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/BvZg6JJN/dream-Trading-Card-3.jpg" alt="Fantasy-inspired trading card design"></div>
-            <div class="project-meta"><div><h3>Dream Cards I</h3><p>Illustration · Card concept</p></div><span class="project-number">08</span></div>
-          </article>
-          <article class="project reveal">
-            <div class="project-visual"><img loading="lazy" src="https://i.postimg.cc/xdjRC996/dream-Trading-Card-2.jpg" alt="Second fantasy trading card design"></div>
-            <div class="project-meta"><div><h3>Dream Cards II</h3><p>Illustration · Card concept</p></div><span class="project-number">09</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="wrap">
-        <div class="about-grid">
-          <div class="reveal"><div class="eyebrow">A little about me</div><h2>Curiosity is part of the process.</h2></div>
-          <div class="about-copy reveal">
-            <p>I’m a creative professional with <strong>over 6 years of experience</strong> in graphic design, social media content and video editing. I enjoy finding the visual language that gives an idea its own identity.</p>
-            <p>My work moves between static and moving image: building compositions, shaping atmosphere, editing stories and exploring new tools — including AI — without losing sight of the creative intention.</p>
-            <p>I’m especially interested in projects where <strong>design, storytelling and digital culture</strong> meet.</p>
-          </div>
-        </div>
-        <div class="skills reveal" id="expertise">
-          <div class="skill"><span>01 / Visual</span><strong>Graphic design</strong></div>
-          <div class="skill"><span>02 / Motion</span><strong>Video & animation</strong></div>
-          <div class="skill"><span>03 / Digital</span><strong>Social content</strong></div>
-          <div class="skill"><span>04 / Explore</span><strong>AI-assisted visuals</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tools">
-      <div class="wrap tools-row">
-        <div class="reveal"><div class="eyebrow">My creative toolkit</div><h2>Tools I work with.</h2></div>
-        <div class="tool-list reveal" aria-label="Software and tools">
-          <span>Adobe Photoshop</span><span>Premiere Pro</span><span>After Effects</span><span>Figma</span><span>Canva</span><span>WordPress</span><span>OBS</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap contact-grid">
-        <div class="reveal">
-          <div class="eyebrow">Have a project in mind?</div>
-          <h2>Let’s make something <em>meaningful.</em></h2>
-        </div>
-        <div class="contact-details reveal">
-          <span>For projects and collaborations</span>
-          <a href="mailto:ovidder@gmail.com">ovidder@gmail.com ↗</a>
-          <a href="https://www.instagram.com/ovidder" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-          <a href="https://github.com/Ovidder" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-row">
-      <span>© <span id="year">2026</span> Oksana Mishchenko. All rights reserved.</span>
-      <span>Made with intention.</span>
-    </div>
-  </footer>
-
-  <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    menuButton.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-      menuButton.textContent = isOpen ? '×' : '☰';
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.textContent = '☰';
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    } else {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-    }
-  </script>
-</body>
-</html>
+<header><nav class="wrap"><a class="logo" href="#start">OM<b>.</b></a><button class="menu" aria-label="Menü öffnen" aria-expanded="false">☰</button><div class="navlinks"><a href="#arbeiten">Arbeiten</a><a href="#profil">Profil</a><a href="#kompetenzen">Kompetenzen</a><a href="#kontakt">Kontakt</a></div><a class="navbtn" href="mailto:ovidder@gmail.com">Kontakt aufnehmen ↗</a></nav></header>
+<main id="start">
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Portfolio · Schwandorf, Deutschland</div><h1>Ideen in<br><em>visuelle Geschichten.</em></h1><p class="lead">Ich bin Oksana Mishchenko. Ich gestalte digitale Inhalte, Grafiken und Animationen und bearbeite Videos. Mich interessiert, wie aus einer Idee ein klarer, eigenständiger visueller Auftritt wird.</p><div class="actions"><a class="btn" href="#arbeiten">Ausgewählte Arbeiten ansehen ↘</a><a class="under" href="mailto:ovidder@gmail.com">Zusammenarbeiten</a></div></div><aside class="note"><strong>Grafik. Bewegung. Digitale Inhalte.</strong>Ein vielseitiges Portfolio aus visueller Kommunikation, Social-Media-Gestaltung, Streaming-Design, Animation und digitalen Bildwelten.<small>Wohnhaft in Schwandorf · Deutschland</small></aside></div></section>
+<div class="ribbon"><div><span>Grafikdesign</span><span>Digitale Kommunikation</span><span>Motion Design</span><span>Video Editing</span><span>AI-assisted Art</span><span>Grafikdesign</span><span>Digitale Kommunikation</span></div></div>
+<section id="arbeiten"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">Projektübersicht</div><h2>Ausgewählte Arbeiten<span style="color:var(--accent)">.</span></h2></div><p class="intro">Eine Auswahl aus Auftragsarbeiten und persönlichen Projekten. Die Arbeiten sind nach Aufgaben und Formaten gruppiert, damit der jeweilige gestalterische Schwerpunkt sichtbar wird.</p></div>
+<div class="filters" aria-label="Projektfilter"><button class="filter active" data-filter="all">Alle Projekte</button><button class="filter" data-filter="graphic">Grafik & Werbung</button><button class="filter" data-filter="social">Social & Streaming</button><button class="filter" data-filter="motion">Motion Design</button><button class="filter" data-filter="ai">AI Art & Illustration</button><button class="filter" data-filter="collage">Collage & Digital Art</button></div>
+<div class="projects">
+<article class="card" data-category="graphic"><div class="visual"><img loading="lazy" src="https://i.imgur.com/NyWIBaC.png" alt="Werbebanner für ein Forum"></div><div class="body"><div class="meta">Grafikdesign · Werbemittel</div><h3>Forum-Werbung</h3><p>Werbebanner und animierte Werbemittel für die Bewerbung von Online-Communities und Foren.</p><div class="links"><a href="https://i.imgur.com/NyWIBaC.png" target="_blank" rel="noopener">Banner 1 ansehen ↗</a><a href="https://i.imgur.com/TMN7MyM.png" target="_blank" rel="noopener">Banner 2 ansehen ↗</a><a href="https://i.imgur.com/iIpD8OP.gif" target="_blank" rel="noopener">GIF-Paket ansehen ↗</a></div></div></article>
+<article class="card" data-category="social"><div class="visual"><img loading="lazy" src="https://i.imgur.com/jztrPe7.png" alt="Telegram-Beitrag für einen Rollenspiel-Digest"></div><div class="body"><div class="meta">Social Media · Telegram</div><h3>Redaktionswerbung für Telegram</h3><p>Gestaltung einer kleinen Beitragsserie zur Bewerbung eines Rollenspiel-Magazins bzw. -Digests.</p><div class="links"><a href="https://i.imgur.com/jztrPe7.png" target="_blank" rel="noopener">Beitrag 1 ↗</a><a href="https://i.imgur.com/qxShFD0.png" target="_blank" rel="noopener">Beitrag 2 ↗</a><a href="https://i.imgur.com/TARtciC.png" target="_blank" rel="noopener">Beitrag 3 ↗</a></div></div></article>
+<article class="card" data-category="social"><div class="visual"><img loading="lazy" src="https://i.imgur.com/yXP14Qc.jpeg" alt="Twitch-Kanalbanner"></div><div class="body"><div class="meta">Streaming · Kanaldesign</div><h3>Twitch-Kanal: Dune-inspiriertes Design</h3><p>Visuelle Gestaltung für einen Streaming-Kanal: Banner, Avatar und weitere Kanalelemente.</p><div class="links"><a href="https://i.imgur.com/yXP14Qc.jpeg" target="_blank" rel="noopener">Kanalbanner ↗</a><a href="https://i.imgur.com/6ATaPMU.jpeg" target="_blank" rel="noopener">Avatar ↗</a><a href="https://i.imgur.com/TARtciC.png" target="_blank" rel="noopener">Intro / Grafik ↗</a></div></div></article>
+<article class="card" data-category="social"><div class="visual"><img loading="lazy" src="https://i.postimg.cc/y85KfZMy/Beige-Minimal-Creative-Portfolio-Presentation.jpg" alt="Minimalistische Präsentationsgestaltung"></div><div class="body"><div class="meta">Streaming · Themenwelten</div><h3>Twitch-Kanal: Wizarding-World-Thema</h3><p>Animierte Gestaltungselemente und visuelle Assets für ein thematisch gestaltetes Streaming-Setup.</p><div class="links"><a href="https://i.imgur.com/Psr8Kn8.gif" target="_blank" rel="noopener">Animation 1 ↗</a><a href="https://i.imgur.com/ObvVNFa.gif" target="_blank" rel="noopener">Animation 2 ↗</a><a href="https://i.imgur.com/xVpR9D4.gif" target="_blank" rel="noopener">Animation 3 ↗</a><a href="https://i.imgur.com/HfgVU4K.gif" target="_blank" rel="noopener">Weitere Elemente ↗</a></div></div></article>
+<article class="card" data-category="graphic"><div class="visual"><img loading="lazy" src="https://i.imgur.com/AzbSLnX.png" alt="Corporate Flyer"></div><div class="body"><div class="meta">Printdesign · Corporate</div><h3>Corporate Flyer</h3><p>Gestaltung von zwei Flyern für Unternehmenskommunikation.</p><div class="links"><a href="https://i.imgur.com/AzbSLnX.png" target="_blank" rel="noopener">Flyer 1 ↗</a><a href="https://i.imgur.com/DYzaIBv.png" target="_blank" rel="noopener">Flyer 2 ↗</a></div></div></article>
+<article class="card" data-category="motion"><div class="visual"><img loading="lazy" src="https://i.imgur.com/iIpD8OP.gif" alt="Animiertes Werbebanner für ein Forum"></div><div class="body"><div class="meta">Motion Design · GIF</div><h3>Animierte Werbekampagne</h3><p>Mehrteilige Banner-Serie für die Bewerbung eines Forums. Animierte Varianten stehen im Vordergrund.</p><div class="links"><a href="https://i.imgur.com/iIpD8OP.gif" target="_blank" rel="noopener">Animation 1 ↗</a><a href="https://i.imgur.com/rn10ehX.gif" target="_blank" rel="noopener">Animation 2 ↗</a><a href="https://i.imgur.com/mS1euor.gif" target="_blank" rel="noopener">Animation 3 ↗</a><a href="https://i.imgur.com/tsTBJoG.gif" target="_blank" rel="noopener">Radio-Werbung ↗</a></div></div></article>
+<article class="card" data-category="ai"><div class="visual"><img loading="lazy" src="https://i.imgur.com/HcttH9M.png" alt="AI-generiertes Charaktermotiv"></div><div class="body"><div class="meta">Auftragsarbeit · AI-assisted Art</div><h3>Game Characters für einen Streamer</h3><p>Eine Serie KI-gestützter Bildmotive mit wiedererkennbaren Figuren aus einem Computerspiel, erstellt im Auftrag eines Streamers.</p><div class="links"><a href="https://imgur.com/46Obvai" target="_blank" rel="noopener">Motiv 1 ↗</a><a href="https://imgur.com/sqyarkw" target="_blank" rel="noopener">Motiv 2 ↗</a><a href="https://i.imgur.com/HcttH9M.png" target="_blank" rel="noopener">Weitere Motive ↗</a><a href="https://i.imgur.com/8VAMfF6.png" target="_blank" rel="noopener">Motiv ansehen ↗</a></div></div></article>
+<article class="card" data-category="collage"><div class="visual"><img loading="lazy" src="https://i.imgur.com/yiueFB2.jpeg" alt="Digitale Collage"></div><div class="body"><div class="meta">Digitale Kunst · Collage</div><h3>Collage & visuelle Experimente</h3><p>Persönliche digitale Kompositionen und visuelle Experimente. Weitere Arbeiten werden nach Sichtung ergänzt.</p><div class="links"><a href="https://i.imgur.com/yiueFB2.jpeg" target="_blank" rel="noopener">Collage 1 ↗</a><a href="https://i.imgur.com/sFXrGe2.jpeg" target="_blank" rel="noopener">Collage 2 ↗</a><a href="https://i.imgur.com/xRpheZL.jpeg" target="_blank" rel="noopener">Collage 3 ↗</a></div></div></article>
+<article class="card" data-category="ai"><div class="visual"><img loading="lazy" src="https://i.postimg.cc/jS4ctD0k/DALL-E-2024-02-05-14-03-11-Create-a-charming-image-for-Valentine-039-s-Day-featuring-a-cute-cherubic.webp" alt="Verspieltes KI-Kunstwerk"></div><div class="body"><div class="meta">AI Art · Digitale Bildgestaltung</div><h3>AI Art & Bildwelten</h3><p>Ausgewählte KI-gestützte Bildexperimente und digitale Motive. Der Einsatz von KI wird transparent gekennzeichnet.</p><div class="links"><a href="https://i.postimg.cc/jS4ctD0k/DALL-E-2024-02-05-14-03-11-Create-a-charming-image-for-Valentine-039-s-Day-featuring-a-cute-cherubic.webp" target="_blank" rel="noopener">Artwork 1 ↗</a><a href="https://i.postimg.cc/zGr7sn6m/DALL-E-2024-02-10-15-04-33-futuristic-cityscape-with-neon-lights-and-dark-alleys-two-teenage-boys.webp" target="_blank" rel="noopener">Artwork 2 ↗</a><a href="https://i.postimg.cc/kgms0xZN/DALL-E-2024-03-02-12-20-08-Create-a-classical-painting-of-the-archangel-Gabriel-in-a-serene-interi.webp" target="_blank" rel="noopener">Artwork 3 ↗</a></div></div></article>
+<article class="card" data-category="graphic"><div class="visual"><img loading="lazy" src="https://i.postimg.cc/q73TW706/crossfeeling-banners.gif" alt="Animierte Banner CrossFeeling"></div><div class="body"><div class="meta">Grafik & Animation</div><h3>CrossFeeling — Bannerdesign</h3><p>Eine Serie animierter Banner und digitaler Werbemittel.</p><div class="links"><a href="https://i.postimg.cc/q73TW706/crossfeeling-banners.gif" target="_blank" rel="noopener">Animation ansehen ↗</a></div></div></article>
+<article class="card" data-category="ai"><div class="visual"><img loading="lazy" src="https://i.postimg.cc/BvZg6JJN/dream-Trading-Card-3.jpg" alt="Fantasy-Sammelkartenmotiv"></div><div class="body"><div class="meta">Digitale Illustration · Konzept</div><h3>Dream Cards</h3><p>Fantasy-inspirierte Kartenmotive und visuelle Konzeptarbeit.</p><div class="links"><a href="https://i.postimg.cc/BvZg6JJN/dream-Trading-Card-3.jpg" target="_blank" rel="noopener">Karte 1 ↗</a><a href="https://i.postimg.cc/xdjRC996/dream-Trading-Card-2.jpg" target="_blank" rel="noopener">Karte 2 ↗</a></div></div></article>
+<article class="card" data-category="graphic"><div class="visual"><img loading="lazy" src="https://i.imgur.com/WMg5P7l.png" alt="Weitere Grafikarbeit"></div><div class="body"><div class="meta">Grafikdesign · Weitere Arbeiten</div><h3>Weitere digitale Werbemittel</h3><p>Zusätzliche Einzelarbeiten aus dem Archiv. Diese Auswahl wird nach Sichtung und Qualitätsprüfung erweitert.</p><div class="links"><a href="https://i.imgur.com/WMg5P7l.png" target="_blank" rel="noopener">Arbeit 1 ↗</a><a href="https://i.imgur.com/tRDVz2d.png" target="_blank" rel="noopener">Arbeit 2 ↗</a><a href="https://i.imgur.com/gKJkHvS.png" target="_blank" rel="noopener">Arbeit 3 ↗</a><a href="https://i.imgur.com/6iXffwP.png" target="_blank" rel="noopener">Arbeit 4 ↗</a><a href="https://i.imgur.com/ezDEwLn.png" target="_blank" rel="noopener">Arbeit 5 ↗</a><a href="https://i.imgur.com/CMtZYps.png" target="_blank" rel="noopener">Arbeit 6 ↗</a><a href="https://i.imgur.com/31XWygw.gif" target="_blank" rel="noopener">Animation ↗</a><a href="https://i.imgur.com/YQrsP36.png" target="_blank" rel="noopener">Arbeit 7 ↗</a></div></div></article>
+</div></div></section>
+<section id="video"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">Video & Schnitt</div><h2>Video Editing<span style="color:var(--accent)">.</span></h2></div><p class="intro">YouTube-Videos und Kurzformate. Die Videoinhalte werden direkt über YouTube geöffnet.</p></div><div class="video-grid">
+<div class="video"><a href="https://www.youtube.com/watch?v=JtLFTvhZ7LI" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/JtLFTvhZ7LI/hqdefault.jpg" alt="YouTube-Video 1"><span>Video 01 · Auf YouTube ansehen ↗</span></a></div><div class="video"><a href="https://www.youtube.com/watch?v=K5dqxjlRznQ" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/K5dqxjlRznQ/hqdefault.jpg" alt="YouTube-Video 2"><span>Video 02 · Auf YouTube ansehen ↗</span></a></div><div class="video"><a href="https://www.youtube.com/watch?v=LAsrdEiX_WE" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/LAsrdEiX_WE/hqdefault.jpg" alt="YouTube-Video 3"><span>Video 03 · Auf YouTube ansehen ↗</span></a></div><div class="video"><a href="https://www.youtube.com/watch?v=3wqdxZZmafY" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/3wqdxZZmafY/hqdefault.jpg" alt="YouTube-Video 4"><span>Video 04 · Auf YouTube ansehen ↗</span></a></div><div class="video"><a href="https://www.youtube.com/watch?v=90edRJBVP34" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/90edRJBVP34/hqdefault.jpg" alt="YouTube-Video 5"><span>Video 05 · Auf YouTube ansehen ↗</span></a></div><div class="video"><a href="https://www.youtube.com/watch?v=y5Gu6IZxC1Q" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/y5Gu6IZxC1Q/hqdefault.jpg" alt="YouTube-Video 6"><span>Video 06 · Auf YouTube ansehen ↗</span></a></div><div class="video"><a href="https://www.youtube.com/watch?v=Muk8S1Xalpc" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/Muk8S1Xalpc/hqdefault.jpg" alt="YouTube-Video 7"><span>Video 07 · Auf YouTube ansehen ↗</span></a></div><div class="video"><a href="https://www.youtube.com/watch?v=d4Bt2SXBIP4" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/d4Bt2SXBIP4/hqdefault.jpg" alt="YouTube-Video 8"><span>Video 08 · Auf YouTube ansehen ↗</span></a></div><div class="video"><a href="https://www.youtube.com/watch?v=rq95Eme5tb8" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/rq95Eme5tb8/hqdefault.jpg" alt="YouTube-Video 9"><span>Video 09 · Auf YouTube ansehen ↗</span></a></div><div class="video"><a href="https://www.youtube.com/watch?v=xscfTrGJa44" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/xscfTrGJa44/hqdefault.jpg" alt="YouTube-Video 10"><span>Video 10 · Auf YouTube ansehen ↗</span></a></div>
+<div class="video"><a href="https://youtube.com/shorts/sfgOAO6A5Ow" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/sfgOAO6A5Ow/hqdefault.jpg" alt="YouTube Short"><span>YouTube Short · Ansehen ↗</span></a></div>
+</div></div></section>
+<section class="about" id="profil"><div class="wrap"><div class="aboutgrid"><div><div class="eyebrow">Über mich</div><h2>Gestaltung mit Neugier und Blick fürs Detail.</h2></div><div class="aboutcopy"><p>Ich arbeite an der Schnittstelle von <strong>Grafikdesign, digitalen Inhalten, Animation und Video</strong>. Mein Portfolio umfasst Werbemittel für Online-Projekte, Social-Media-Gestaltung, Streaming-Design, digitale Bildkompositionen und Videoarbeiten.</p><p>Ich verbinde konzeptionelles Denken mit praktischer Umsetzung und arbeite gerne an Aufgaben, bei denen ein visueller Auftritt klar, stimmig und wiedererkennbar werden soll.</p><p>Bei KI-gestützten Arbeiten kennzeichne ich den Einsatz entsprechender Werkzeuge transparent. Auftragsarbeiten und persönliche Experimente werden im Portfolio getrennt dargestellt.</p></div></div><div class="skills" id="kompetenzen"><div class="skill"><small>01 · Gestaltung</small><b>Grafikdesign & Werbung</b></div><div class="skill"><small>02 · Digital</small><b>Social Media & Streaming</b></div><div class="skill"><small>03 · Bewegung</small><b>Animation & Videoschnitt</b></div><div class="skill"><small>04 · Bildwelten</small><b>Collage & AI-assisted Art</b></div></div></div></section>
+<section><div class="wrap toolsgrid"><div><div class="eyebrow">Werkzeuge</div><h2>Software & Tools.</h2></div><div class="chips"><span>Adobe Photoshop</span><span>Adobe Premiere Pro</span><span>Adobe After Effects</span><span>Figma</span><span>Canva</span><span>WordPress</span><span>OBS</span></div></div></section>
+<section class="contact" id="kontakt"><div class="wrap contactgrid"><div><div class="eyebrow">Kontakt</div><h2>Lassen Sie uns etwas <em>Gutes gestalten.</em></h2></div><div class="contactdetails"><span>Für Anfragen und Zusammenarbeit</span><a href="mailto:ovidder@gmail.com">ovidder@gmail.com ↗</a><a href="https://www.instagram.com/ovidder" target="_blank" rel="noopener">Instagram ↗</a><a href="https://github.com/Ovidder" target="_blank" rel="noopener">GitHub ↗</a></div></div></section>
+</main><footer><div class="wrap foot"><span>© <span id="year"></span> Oksana Mishchenko</span><div class="social"><a href="mailto:ovidder@gmail.com">E-Mail</a><a href="https://www.instagram.com/ovidder" target="_blank" rel="noopener">Instagram</a></div></div></footer>
+<script>
+const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.card').forEach(card=>card.classList.toggle('hidden',f!=='all'&&card.dataset.category!==f))}));
+</script>
+</body></html>
